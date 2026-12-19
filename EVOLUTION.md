@@ -236,3 +236,29 @@ uniqueLabels: 489 = 489 click
 Kalan 482ms kapanmadı: `slowCount 31` hâlâ duruyor, nudge takılmayı tamamen
 kırmıyor sadece kısaltıyor. Takılmanın kendisi (render'ın 20–30 kare neden eski
 pencerede kaldığı) çözülmedi.
+
+---
+
+## 13. Seçilmeyen gruplar — 7752 silindi, 12 grup kaldı
+
+Büyük koşudan sonra kullanıcı 7752 öğe sildi ama **12 grup (169 fotoğraf) kaldı**.
+
+```
+kalan etiketler: "Bugün" "Dün" "Perşembe"  +  7 Şub 2021 · 24 Oca 2021 · 25 Ara 2020
+                 29 Eki 2020 · 21 Tem 2020 · 7 Haz 2020 · 24 May 2020 · 10 May 2020 · 26 Haz 2017
+```
+
+Üçü **göreli** etiket: "Bugün" yarın "Dün" olur. Betiğin `done` Set'i etikete bağlı —
+göreli etiketler kimlik olarak kullanılamaz.
+
+Ölçülen: `detachedClicks 0` — kopmuş düğüm hipotezi çürüdü.
+Sayaç 6521 "fotoğraf" dedi, 7752 öğe silindi (fark 1231 = video; sayaç videoyu saymıyor).
+
+### Düzeltme: iki geçiş
+
+- **Geçiş 1** — etikete göre, hızlı. `done` Set'i + `aria-checked`.
+- **Geçiş 2** — `aria-checked="false"` kalan her grup için: tıkla → sayaç deltasını bekle →
+  `delta < 0` ise **geri al** (zaten seçiliymiş).
+
+İkinci geçiş, birinci geçişte tıklaması kaydolmamış ya da atlanmış grupları yakalar.
+Ölçüm (12 grup, hepsi seçili): `iters 36 · clicks 2 · pass2clicks 1 · restored 0 · counter 169`.

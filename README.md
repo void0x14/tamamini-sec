@@ -19,15 +19,16 @@ kez tıklamaz, hiçbirini atlamaz.
 // DevTools > Console'a yapıştır, Enter.
 ```
 
-Ölçülen sonuç (489 gün grubu, 6521 fotoğraf):
+Ölçülen:
 
-| tur | click | grup | sayaç | deselect | süre |
-|---:|---:|---:|---:|---:|---:|
-| 158 | 489 | **489/489** | **6521** | **0** | **15482 ms** |
+| sürüm | kapsam | iters | clicks | groups | photos | counter | negDelta | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `0acd10b` | 489 gün grubu | 158 | 489 | 489/489 | — | 6521 | 0 | 15482 |
+| `946be2a` | 60 tek-fotoğraf günü | 8 | 60 | 0 | 60 | 60 | 0 | 376 |
 
-İkinci kez çalıştırmak zararsızdır: `verifyMode` devreye girer, her tıklamayı sayaç
-deltasıyla doğrular, yanlışlıkla seçili bir gruba tıklarsa geri alır (`restored 286`,
-sayaç 6521'de sabit kalır).
+İkinci koşu (`0acd10b`, `verifyMode`): `restored 286`, sayaç 6521'de sabit.
+`946be2a` kimliği `jslog` medya kimliğine bağlar: `aria-checked="true"` olan kutu atlanır,
+aynı kimlik ikinci kez tıklanmaz.
 
 ## Neden bu kadar uzun bir betik
 
@@ -51,7 +52,7 @@ sayaç 6521'de sabit kalır).
 1. Google Fotoğraflar'ı aç, ızgaranın yüklendiğinden emin ol.
 2. F12 → Console → `tamamini-sec.js` içeriğini yapıştır → Enter.
 3. Sekme **önde** kalmalı. Arka plana alırsan rAF durur, liste render etmez.
-4. Bitince konsola şunu yazar: `{ iters, clicks, counter, groups, negDelta, ms }`.
+4. Bitince konsola şunu yazar: `{ iters, clicks, groups, photos, negDelta, stuck, ms, counter, seen }`.
 5. `counter` ile sayfadaki "N fotoğraf seçildi" sayacı eşleşiyorsa iş tamamdır.
 
 ## Depo içeriği

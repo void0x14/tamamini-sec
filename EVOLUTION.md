@@ -296,3 +296,9 @@ değişene kadar 120 kareye kadar bekle, `f >= 2` iken `scrollTop ±1` nudge. De
 ```
 v4 (60 tek-fotoğraf): iters 8 · clicks 60 · groups 0 · photos 60 · counter 60 · negDelta 0 · stuck 1 · 376 ms
 ```
+
+### Geçiş 2 kaldırıldı
+
+Kimlik `jslog` medya kimliğine bağlanınca geçiş 2'nin (tıkla → sayaç deltası → geri al)
+yakaladığı "tıklaması kaydolmamış grup" durumu kalmadı: aynı kutu ikinci kez "yeni"
+görünmüyor, `aria-checked="true"` olan atlanıyor. Geçiş 2 bu sürümde yok.

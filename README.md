@@ -1,0 +1,63 @@
+# tamamını seç
+
+Google Fotoğraflar'da **tümünü seç** düğmesi yok. Bu depo, o düğmenin yerine geçen
+betiği ve ona nasıl ulaştığımızın eksiksiz ölçüm kaydını içerir.
+
+---
+
+# TAMAMINI SEÇ BUTONU EKLEMEYEN GOOGLE'U GÖTÜNDEN BAĞIRTA ÇAĞIRTA SİKEYİM
+
+---
+
+## Ne yapıyor
+
+`tamamini-sec.js` — Google Fotoğraflar ızgarasındaki **gün grubu** onay kutularının
+hepsine bir kez tıklar, hiçbirini ikinci kez tıklamaz, hiçbirini atlamaz.
+
+```js
+// DevTools > Console'a yapıştır, Enter.
+```
+
+Ölçülen sonuç (489 gün grubu, 6521 fotoğraf):
+
+| tur | click | grup | sayaç | deselect | süre |
+|---:|---:|---:|---:|---:|---:|
+| 158 | 489 | **489/489** | **6521** | **0** | **15482 ms** |
+
+İkinci kez çalıştırmak zararsızdır: `verifyMode` devreye girer, her tıklamayı sayaç
+deltasıyla doğrular, yanlışlıkla seçili bir gruba tıklarsa geri alır (`restored 286`,
+sayaç 6521'de sabit kalır).
+
+## Neden bu kadar uzun bir betik
+
+Çünkü sayfa buna izin vermiyor. Ölçülen gerçekler:
+
+| Ne | Ölçüm |
+|---|---|
+| Onay kutusu türü | **İki tane.** `R4HkWb` = gün grubu ("…tüm fotoğrafları seç: 16 Nis 2021 Cum"), `ckGgle` = tek fotoğraf ("Fotoğraf - Dikey - … 20:41:25") |
+| Grup etiketi tekilliği | 489 etiket, **0 tekrar** → kimlik olarak kullanılabilir |
+| Kaydırma kapsayıcısı | `<c-wiz class="yDSiEe…">`, `overflowY: auto`. `document.scrollingElement` **değil** |
+| Liste | Tamamen sanallaştırılmış. `scrollHeight` ~245–272 bin px, DOM'da aynı anda 30–110 kutu |
+| Render penceresi | İleri ~1700px, geri 661–2083px |
+| `aria-checked` | Tek tıklamada 21ms'de güncellenir. **Toplu tıklamada hiç güncellenmez** |
+| Gerçek durum kaynağı | `div.IT4Wo` → `"N fotoğraf seçildi"` sayacı |
+| Render takılması | Sıçramadan sonra %20 turda render **20–30 kare boyunca eski pencerede takılır** (`mx = -300` sabit) |
+| rAF | 13.4ms (75Hz). Sekme arka plandayken **rAF hiç ateşlenmez** → sanal liste donar |
+
+## Kullanım
+
+1. Google Fotoğraflar'ı aç, ızgaranın yüklendiğinden emin ol.
+2. F12 → Console → `tamamini-sec.js` içeriğini yapıştır → Enter.
+3. Sekme **önde** kalmalı. Arka plana alırsan rAF durur, liste render etmez.
+4. Bitince konsola şunu yazar: `{ iters, clicks, counter, groups, negDelta, ms }`.
+5. `counter` ile sayfadaki "N fotoğraf seçildi" sayacı eşleşiyorsa iş tamamdır.
+
+## Depo içeriği
+
+- [`tamamini-sec.js`](tamamini-sec.js) — nihai betik
+- [`EVOLUTION.md`](EVOLUTION.md) — kronolojik evrim, bütün ölçümler, bütün yanlış teşhisler
+
+## Katkı
+
+Bir hata bulursan ya da Google arayüzü değişirse PR aç. Ölçüm olmadan iddia yok:
+her değişiklik `iters / clicks / groups / counter / negDelta / ms` altılısıyla birlikte gelmeli.

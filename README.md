@@ -11,8 +11,9 @@ betiği ve ona nasıl ulaştığımızın eksiksiz ölçüm kaydını içerir.
 
 ## Ne yapıyor
 
-`tamamini-sec.js` — Google Fotoğraflar ızgarasındaki **gün grubu** onay kutularının
-hepsine bir kez tıklar, hiçbirini ikinci kez tıklamaz, hiçbirini atlamaz.
+`tamamini-sec.js` — Google Fotoğraflar ızgarasındaki **bütün** onay kutularına bir kez tıklar:
+gün grubu (`R4HkWb`) ve tek-fotoğraf günü (`ckGgle`, patlama grupları dahil). Hiçbirini ikinci
+kez tıklamaz, hiçbirini atlamaz.
 
 ```js
 // DevTools > Console'a yapıştır, Enter.
@@ -35,7 +36,8 @@ sayaç 6521'de sabit kalır).
 | Ne | Ölçüm |
 |---|---|
 | Onay kutusu türü | **İki tane.** `R4HkWb` = gün grubu ("…tüm fotoğrafları seç: 16 Nis 2021 Cum"), `ckGgle` = tek fotoğraf ("Fotoğraf - Dikey - … 20:41:25") |
-| Grup etiketi tekilliği | 489 etiket, **0 tekrar** → kimlik olarak kullanılabilir |
+| Grup etiketi tekilliği | 489 etiket, **0 tekrar** — ama seçim modunda etiket `Seç` oluyor → kimlik **değil** |
+| Kalıcı kimlik | `div.rtIMgb` `jslog` içindeki medya kimliği: `8:AF1Qip…` |
 | Kaydırma kapsayıcısı | `<c-wiz class="yDSiEe…">`, `overflowY: auto`. `document.scrollingElement` **değil** |
 | Liste | Tamamen sanallaştırılmış. `scrollHeight` ~245–272 bin px, DOM'da aynı anda 30–110 kutu |
 | Render penceresi | İleri ~1700px, geri 661–2083px |

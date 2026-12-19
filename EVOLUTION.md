@@ -262,3 +262,37 @@ Sayaç 6521 "fotoğraf" dedi, 7752 öğe silindi (fark 1231 = video; sayaç vide
 
 İkinci geçiş, birinci geçişte tıklaması kaydolmamış ya da atlanmış grupları yakalar.
 Ölçüm (12 grup, hepsi seçili): `iters 36 · clicks 2 · pass2clicks 1 · restored 0 · counter 169`.
+
+---
+
+## 14. Tek-fotoğraf günleri ve kalıcı kimlik
+
+Kalan liste grup değil **tek-fotoğraf günleriydi**: `R4HkWb 0`, `ckGgle 60`. Eski betik
+yalnız grup kutusuna tıklıyordu → tek-fotoğraf günlerine hiç dokunmuyordu. Üçüncü tür:
+`Gruplandırılmış Fotoğraf - Dikey - … - art arda 2 fotoğraf` — sınıfı yine `ckGgle`,
+tıklayınca patlamayı (burst) seçiyor.
+
+Düzeltme: gün kutusu yoksa (`el.closest('.I9QCXd')` içinde `.R4HkWb` yok) tek-fotoğraf
+kutusuna da tıkla.
+
+### `aria-label` kimlik değil
+
+Seçim moduna girince etiket değişiyor (`… - 26 Eyl 2019 …` → `Seç`). `done` Set'i etikete
+bağlıyken aynı kutu ikinci kez "yeni" görünüyordu:
+
+```
+v3 (etiket anahtarı): iters 11 · clicks 0 · seen 17 · counter 17   ← 17 kutu gördü, hepsini 'done' sandı
+```
+
+Kalıcı kimlik: `div.rtIMgb` üzerindeki `jslog` içindeki medya kimliği
+(`jslog="6959; track:click; 8:AF1Qip…"` → `8:AF1Qip…`). Grup kutusu için gün başlığı
+(`.xA0gfb`) + günün `transform`'u.
+
+### Sıçramadan sonra pencere değişmezse bekle
+
+Sıçrama sonrası render eski pencerede takılıyor; `sig()` (ilk/son kutunun kimliği + sayı)
+değişene kadar 120 kareye kadar bekle, `f >= 2` iken `scrollTop ±1` nudge. Değişmezse `stuck++`.
+
+```
+v4 (60 tek-fotoğraf): iters 8 · clicks 60 · groups 0 · photos 60 · counter 60 · negDelta 0 · stuck 1 · 376 ms
+```
